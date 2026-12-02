@@ -71,7 +71,8 @@ export default function TreeScreen() {
         <View style={styles.titleRow}>
           <View style={styles.titleText}>
             <Text style={styles.eyebrow}>{t('tabs.family')}</Text>
-            <Text accessibilityRole="header" style={styles.title} numberOfLines={1}>{data?.tree.name ?? ''}</Text>
+            {/* Two lines: beside three buttons, one line cut "Ravi Kumar family" down to "Ravi Kumar f…" on a phone. */}
+            <Text accessibilityRole="header" style={styles.title} numberOfLines={2}>{data?.tree.name ?? ''}</Text>
           </View>
           <Pressable
             accessibilityRole="button"

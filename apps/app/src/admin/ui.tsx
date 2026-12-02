@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import type { UseQueryResult } from '@tanstack/react-query';
 import { usePathname } from 'expo-router';
 import { useRouter } from '@/lib/router';
-import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
+import { Children, cloneElement, Fragment, isValidElement, useEffect, useRef, useState } from 'react';
 import type { ComponentRef, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Animated, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
@@ -598,9 +598,20 @@ export function StatCard({ label, value, onPress, index = 0 }: { label: string; 
 
 /** A row of number cards. They rise in one after another, left to right. */
 export function StatRow({ children }: { children: ReactNode }) {
+  // A caller may group several cards in one fragment, when they belong to the same answer. Open those fragments
+  // first: a fragment takes no props, so numbering it put a warning on the screen and left the cards inside it
+  // without a turn of their own. Opened, every card is counted and rises after the one before it.
+  const cards: ReactNode[] = [];
+  const collect = (nodes: ReactNode): void => {
+    for (const child of Children.toArray(nodes)) {
+      if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) collect(child.props.children);
+      else cards.push(child);
+    }
+  };
+  collect(children);
   return (
     <View style={styles.stats}>
-      {Children.toArray(children).map((child, i) => (isValidElement<{ index?: number }>(child) ? cloneElement(child, { index: i }) : child))}
+      {cards.map((child, i) => (isValidElement<{ index?: number }>(child) ? cloneElement(child, { index: i, key: `stat-${i}` }) : child))}
     </View>
   );
 }

@@ -388,6 +388,8 @@
     "editing": "Change details",
     "relationOf": {
       "parent": "Parent of {{name}}",
+      "mother": "Mother of {{name}}",
+      "father": "Father of {{name}}",
       "child": "Child of {{name}}",
       "spouse": "Partner of {{name}}",
       "sibling": "Brother or sister of {{name}}"
@@ -685,7 +687,8 @@
     },
     "showMore": "Show older changes",
     "end": "That is every change in this tree.",
-    "cantUndo": "Can't be undone here: it changed a phone number or email, and History keeps no copy of those. Change it on the person's card."
+    "cantUndo": "Can't be undone here: it changed a phone number or email, and History keeps no copy of those. Change it on the person's card.",
+    "partlyUndone": "Part of this change was already put back on its own, so it can't be undone as one. Undo the rest from the person's card."
   },
   "comments": {
     "title": "Comments",

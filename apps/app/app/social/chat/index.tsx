@@ -9,6 +9,7 @@ import { InviteFamily } from '@/social/InviteFamily';
 import { Gate, Note, Page, Row, RowSign, useListSearch, useName } from '@/social/parts';
 import { Avatar } from '@/components/Avatar';
 import { FriendsIcon } from '@/components/Icons';
+import { TabBar } from '@/components/TabBar';
 import type { ChatRow } from '@/social/types';
 import { FETCH_WHEN_OFFLINE_MS, useChatSocket } from '@/social/useChatSocket';
 
@@ -41,7 +42,9 @@ export default function ChatList() {
   }
 
   return (
-    <Page title={t('social.chat.title')} subtitle={t('social.chat.subtitle')}>
+    // Chat is one of the four tabs, so the bar stays on screen here. Without it, anyone who opened Chat and did not
+    // have AYWO Plus landed on the Plus message with no way on but Back.
+    <Page title={t('social.chat.title')} subtitle={t('social.chat.subtitle')} footer={<TabBar active="chat" />}>
       <Gate query={chats} plusMessage={t('social.chat.plusBody')}>
         {(list) => (
           <>

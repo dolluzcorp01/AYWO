@@ -114,6 +114,10 @@ export default function HistoryScreen() {
             const undone = item.rows.every((r) => r.reverted_by !== null);
             // A contact's history holds no value, so it cannot come back. One such row blocks undoing the batch.
             const canUndo = item.rows.every((r) => r.can_revert);
+            // Why it cannot be undone decides what to say. A contact value is gone for good; a change with some of
+            // its rows already put back is a different story, and telling that person about phone numbers they
+            // never touched only confused them.
+            const aboutContacts = item.rows.some((r) => r.table_name === 'person_contacts');
             const whole = item.rows.length > 1;
             return (
               <View style={styles.row}>
@@ -136,7 +140,7 @@ export default function HistoryScreen() {
                       onPress={() => setAsking(item)}
                     />
                   ) : (
-                    <Text style={styles.undone}>{t('history.cantUndo')}</Text>
+                    <Text style={styles.undone}>{t(aboutContacts ? 'history.cantUndo' : 'history.partlyUndone')}</Text>
                   )}
                 </Card>
               </View>

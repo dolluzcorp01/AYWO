@@ -584,7 +584,10 @@ export default function PersonDetails() {
   const untickedNow = unticked ?? (params.also !== undefined ? alsoPeople.map((p) => p.id).filter((id) => !params.also!.split(',').includes(id)) : []);
   const alsoTicked = alsoPeople.map((p) => p.id).filter((id) => !untickedNow.includes(id));
   const onlyCard = editing && tree.data.nodes.length <= 1;
-  const subtitle = editing ? t('details.editing') : params.relation ? t(`details.relationOf.${params.relation}`, { name: anchorName }) : undefined;
+  // Someone who tapped Mother is told they are adding a mother, not a parent: the word they pressed is the word
+  // they should read back. This is not a guess — the quick-add buttons and the guide say which one it is.
+  const relationWord = params.relation === 'parent' && params.gender ? (params.gender === 'female' ? 'mother' : 'father') : params.relation;
+  const subtitle = editing ? t('details.editing') : params.relation ? t(`details.relationOf.${relationWord}`, { name: anchorName }) : undefined;
 
   return (
     <Screen>
