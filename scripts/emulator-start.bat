@@ -8,7 +8,8 @@ set APK=%~dp0..\apps\app\android\app\build\outputs\apk\aywo-laptop.apk
 "%ADB%" -e get-state >nul 2>&1
 if errorlevel 1 (
   echo Starting the phone window. This can take a few minutes...
-  start "" "%SDK%\emulator\emulator.exe" -avd Medium_Phone_API_36.1 -memory 2048 -no-boot-anim
+  rem The emulator prints a long running log in its own window. It starts minimised: nothing in it needs reading.
+  start "AYWO phone log" /min "%SDK%\emulator\emulator.exe" -avd Medium_Phone_API_36.1 -memory 2048 -no-boot-anim
 )
 
 :wait
