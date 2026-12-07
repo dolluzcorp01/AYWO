@@ -200,6 +200,12 @@
     "wordsOnly": "Family words only",
     "chosenNote": "{{language}} is chosen. Family words such as uncle and aunt will show in {{language}}. The screens stay in English until {{language}} is ready."
   },
+  "notFound": {
+    "title": "This page isn't here",
+    "text": "The link may be old or mistyped. Nothing is lost: your family tree is safe.",
+    "home": "Go to the start",
+    "back": "Go back"
+  },
   "common": {
     "cancel": "Cancel",
     "save": "Save",
@@ -316,6 +322,12 @@
     "offline": "You're offline. This needs the internet, so try again when you're connected.",
     "phone_taken": "Another AYWO account already uses that number.",
     "phone_same": "That is already your number.",
+    "bad_date": "That date doesn't look right. Check the day, month and year.",
+    "calendar_range": "That is too long a stretch of dates. Choose a shorter one.",
+    "not_a_marriage": "A wedding date can only be saved for a married couple.",
+    "otp_expired": "That code is no longer valid. Tap \"Send the code again\" and use the new one.",
+    "otp_locked": "Too many wrong tries. Ask for a new code, or wait an hour if it still doesn't work.",
+    "event_in_past": "That date and time have already passed. Choose a time that is still to come.",
     "already_plus": "You already have AYWO Plus.",
     "wrong_payment_region": "This payment method is not available for your phone number's country.",
     "payment_provider_error": "The payment provider didn't answer. Please try again in a minute.",
@@ -373,6 +385,7 @@
     "admin_already_open": "This is already open.",
     "kin_term_exists": "That spelling is already in the dictionary for this relationship and language.",
     "admin_nothing_changed": "Nothing was changed. Type a different price first.",
+    "admin_two_step_locked": "Too many wrong codes. The second step is locked for 15 minutes. Then use the newest code from your authenticator app.",
     "plus_required": "This needs AYWO Plus.",
     "date_required": "Please choose a date and time.",
     "date_in_future": "This date is still to come. A memory needs a date that has passed.",
@@ -394,6 +407,7 @@
     "sos_no_contacts": "Please choose at least one SOS contact first.",
     "sos_already_active": "Your SOS is already on.",
     "last_photo": "A memory needs a photo or some words. Write something before removing the last photo.",
+    "sos_number_stopped": "The person with this number asked not to get SOS texts from AYWO. Choose someone else. If it was a mistake, they can sign in to AYWO with this number, open SOS and turn SOS texts back on.",
     "coupon_invalid": "That code isn't valid. Check the spelling.",
     "coupon_expired": "That code has ended or hasn't started yet.",
     "coupon_not_for_product": "That code doesn't work for this item.",
@@ -408,15 +422,7 @@
     "email_missing": "Add an email address first.",
     "email_code_wrong": "That code isn't right, or it has expired. Ask for a new one.",
     "consent_needed": "Tick \"I agree\" to save health details on your card.",
-    "consent_outdated": "The notice was updated. Read the new one and tick \"I agree\" again.",
-    "bad_date": "That date doesn't look right. Check the day, month and year.",
-    "calendar_range": "That is too long a stretch of dates. Choose a shorter one.",
-    "not_a_marriage": "A wedding date can only be saved for a married couple.",
-    "otp_expired": "That code is no longer valid. Tap \"Send the code again\" and use the new one.",
-    "otp_locked": "Too many wrong tries. Ask for a new code, or wait an hour if it still doesn't work.",
-    "event_in_past": "That date and time have already passed. Choose a time that is still to come.",
-    "sos_number_stopped": "The person with this number asked not to get SOS texts from AYWO. Choose someone else, or ask them to join AYWO and add them from your family.",
-    "admin_two_step_locked": "Too many wrong codes. The second step is locked for 15 minutes. Then use the newest code from your authenticator app."
+    "consent_outdated": "The notice was updated. Read the new one and tick \"I agree\" again."
   },
   "language": {
     "title": "Choose your language",
@@ -631,11 +637,11 @@
     "editing": "Change details",
     "relationOf": {
       "parent": "Parent of {{name}}",
+      "mother": "Mother of {{name}}",
+      "father": "Father of {{name}}",
       "child": "Child of {{name}}",
       "spouse": "Partner of {{name}}",
-      "sibling": "Brother or sister of {{name}}",
-      "mother": "Mother of {{name}}",
-      "father": "Father of {{name}}"
+      "sibling": "Brother or sister of {{name}}"
     },
     "name": "Name",
     "namePlaceholder": "Full name",
@@ -1554,6 +1560,29 @@
       "perMonthOrYear": "a month, or {{yearly}} a year"
     }
   },
+  "missing": {
+    "yourName": "Still needed: your name.",
+    "email": "Check the email address, or leave it empty.",
+    "treeName": "Still needed: a name for the tree.",
+    "whichIsYou": "Tap your own name in the list first.",
+    "relative": "Still needed: choose a relative of yours from the list.",
+    "relation": "Still needed: how you are related to them."
+  },
+  "firstSteps": {
+    "title": "Your first steps",
+    "progress": "{{done}} of {{total}} done",
+    "doneWord": "Done",
+    "family": "Add your parents",
+    "familyHelp": "Start with your mother and father. It takes a minute.",
+    "invite": "Invite one relative",
+    "inviteName": "Invite {{name}}",
+    "inviteHelp": "They get a link and can add their side of the family.",
+    "inviteWait": "Add a relative first, then you can invite them.",
+    "photo": "Add your photo",
+    "photoHelp": "So your family knows it is you.",
+    "more": "See everything else in AYWO",
+    "hide": "Hide these steps"
+  },
   "pay": {
     "kicker": "AYWO PLUS",
     "close": "Close",
@@ -2147,6 +2176,7 @@
       "addPersonText": "This account already uses AYWO, so no phone number is needed. Choose what they can do.",
       "marked_one": "{{what}}: {{count}} row is marked below.",
       "marked_other": "{{what}}: {{count}} rows are marked below.",
+      "marked_zero": "{{what}}: nobody on this page.",
       "clearMark": "Stop marking"
     },
     "audit": {
@@ -3403,6 +3433,10 @@
       "editNote": "Everyone who got this alert will see the new words. They are not told again."
     },
     "sos": {
+      "stoppedTitle": "SOS texts to your number are off",
+      "stoppedBody": "Someone tapped 'This text is not for me' on an SOS text sent to your number. Since then your family can't add you as an SOS contact. If that was a mistake, turn SOS texts back on.",
+      "resume": "Turn SOS texts back on",
+      "resumed": "Done. Your family can add you as an SOS contact again.",
       "mark": "SOS",
       "entryTitle": "SOS",
       "entryHint": "Alert your people in an emergency",
@@ -3899,34 +3933,5 @@
       "bug": "Something isn't working",
       "other": "Something else"
     }
-  },
-  "notFound": {
-    "title": "This page isn't here",
-    "text": "The link may be old or mistyped. Nothing is lost: your family tree is safe.",
-    "home": "Go to the start",
-    "back": "Go back"
-  },
-  "missing": {
-    "yourName": "Still needed: your name.",
-    "email": "Check the email address, or leave it empty.",
-    "treeName": "Still needed: a name for the tree.",
-    "whichIsYou": "Tap your own name in the list first.",
-    "relative": "Still needed: choose a relative of yours from the list.",
-    "relation": "Still needed: how you are related to them."
-  },
-  "firstSteps": {
-    "title": "Your first steps",
-    "progress": "{{done}} of {{total}} done",
-    "doneWord": "Done",
-    "family": "Add your parents",
-    "familyHelp": "Start with your mother and father. It takes a minute.",
-    "invite": "Invite one relative",
-    "inviteName": "Invite {{name}}",
-    "inviteHelp": "They get a link and can add their side of the family.",
-    "inviteWait": "Add a relative first, then you can invite them.",
-    "photo": "Add your photo",
-    "photoHelp": "So your family knows it is you.",
-    "more": "See everything else in AYWO",
-    "hide": "Hide these steps"
   }
 }

@@ -6,7 +6,7 @@ import { Animated, Modal, Platform, Pressable, StyleSheet, View } from 'react-na
 import { PageLoader } from '@/components/Loaders';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { BackIcon } from '@/components/ContactIcon';
-import { CheckIcon, CloseIcon } from '@/components/Icons';
+import { BoxIcon, CheckIcon, CloseIcon } from '@/components/Icons';
 import { Appear, Bouncy, Rise, softHover, useGlide } from '@/components/Motion';
 import { Text, TextInput } from '@/components/Text';
 import { hideToastIf, showToast } from '@/components/Toast';
@@ -275,10 +275,9 @@ export function LoadFailed({ message, onRetry }: { message: string; onRetry?: ()
 export function EmptyState({ message }: { message: string }) {
   return (
     <Rise style={styles.centre}>
+      {/* An empty box: "nothing here yet". Three dots read as "still loading", so people waited. */}
       <View style={styles.emptyMark}>
-        <View style={styles.emptyDot} />
-        <View style={[styles.emptyDot, styles.emptyDotMid]} />
-        <View style={[styles.emptyDot, styles.emptyDotEnd]} />
+        <BoxIcon color={colors.logoPurple} size={34} width={1.8} />
       </View>
       <Text style={styles.centreText}>{message}</Text>
     </Rise>
@@ -430,10 +429,7 @@ const styles = StyleSheet.create({
   centreText: { color: colors.text, fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22, textAlign: 'center' },
   scrim: { flex: 1, backgroundColor: colors.scrim, alignItems: 'center', justifyContent: 'center', padding: 24 },
   dialogBox: { alignSelf: 'center', maxWidth: 480, width: '100%' },
-  emptyMark: { flexDirection: 'row', alignItems: 'flex-end', gap: 6, width: 76, height: 76, borderRadius: 38, backgroundColor: colors.tint, justifyContent: 'center', paddingBottom: 30 },
-  emptyDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: colors.logoYellow },
-  emptyDotMid: { backgroundColor: colors.logoOrange },
-  emptyDotEnd: { backgroundColor: colors.logoPurple },
+  emptyMark: { width: 76, height: 76, borderRadius: 38, backgroundColor: colors.tint, alignItems: 'center', justifyContent: 'center' },
   dialog: { backgroundColor: colors.card, borderRadius: radius.hero, padding: 22, gap: 8, ...shadows.raised },
   dialogTitle: { color: colors.text, fontFamily: fonts.extrabold, fontSize: 18 },
 });

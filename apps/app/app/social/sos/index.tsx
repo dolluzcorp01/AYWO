@@ -181,6 +181,15 @@ export default function SosScreen() {
   const holdTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const contacts = useQuery({ queryKey: ['sos-contacts'], queryFn: () => api.rpc<SosContact[]>('sos_contacts_list') });
+  // My own number once asked not to get SOS texts ("This text is not for me"): say so, and let me undo it (0062).
+  const myStop = useQuery({ queryKey: ['sos-my-number-stopped'], queryFn: () => api.rpc<boolean>('sos_my_number_stopped') });
+  const resume = useMutation({
+    mutationFn: () => api.rpc<boolean>('sos_my_number_resume'),
+    onSuccess: () => {
+      client.setQueryData(['sos-my-number-stopped'], false);
+      showToast('success', t('social.sos.resumed'));
+    },
+  });
   const active = useQuery({
     queryKey: ['sos-active'],
     queryFn: () => api.rpc<SosActive | null>('sos_active'),
@@ -350,6 +359,7 @@ export default function SosScreen() {
         <>
           <Loading label={t('social.loading')} />
           <EmergencyButton />
+
         </>
       ) : running ? (
         <Running
@@ -423,6 +433,15 @@ export default function SosScreen() {
           ) : null}
 
           <EmergencyButton />
+
+          {myStop.data === true ? (
+            <Card style={styles.block}>
+              <SectionTitle>{t('social.sos.stoppedTitle')}</SectionTitle>
+              <Note>{t('social.sos.stoppedBody')}</Note>
+              {resume.isError ? <ActionError error={resume.error} /> : null}
+              <SecondaryButton label={t('social.sos.resume')} disabled={resume.isPending} onPress={() => resume.mutate()} />
+            </Card>
+          ) : null}
 
           <Card style={styles.block}>
             <View style={styles.cardHead}>

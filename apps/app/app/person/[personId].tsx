@@ -207,6 +207,7 @@ export default function PersonCard() {
               accessibilityRole="button"
               accessibilityHint={t('kinWord.different')}
               onPress={() => router.push({ pathname: '/kin-word/[personId]', params: { personId, treeId, mode, ...(seeAsId ? { seeAs: seeAsId } : {}) } })}
+              style={styles.badgePress}
             >
               <LinearGradient colors={gradients.highlight} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.badge}>
                 <Text style={styles.badgeText}>{native ? `${word} · ${native}` : word}</Text>
@@ -224,6 +225,16 @@ export default function PersonCard() {
           ) : null}
           {label ? <Text style={styles.path}>{t('card.yourRelation', { path: describePath(label.pathCode, pathWords) })}</Text> : null}
           {label?.also ? <Text style={styles.path}>{t('card.also', { word: label.also.label })}</Text> : null}
+          {/* The badge itself opens this too, but it reads as a label: say it out loud so people find it. */}
+          {word ? (
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => router.push({ pathname: '/kin-word/[personId]', params: { personId, treeId, mode, ...(seeAsId ? { seeAs: seeAsId } : {}) } })}
+              style={({ hovered }: { hovered?: boolean }) => [styles.ownWordLink, hovered && styles.ownWordLinkHover]}
+            >
+              <Text style={styles.ownWordText}>{t('kinWord.different')}</Text>
+            </Pressable>
+          ) : null}
         </LinearGradient>
         <OfflineBar inset />
 
@@ -419,6 +430,10 @@ const styles = StyleSheet.create({
   seenBy: { color: colors.onNeon, fontFamily: fonts.semibold, fontSize: 12 },
   name: { color: colors.white, fontFamily: fonts.extrabold, fontSize: 24, letterSpacing: -0.5, textAlign: 'center' },
   you: { color: colors.logoYellow, fontFamily: fonts.extrabold, fontSize: 14 },
+  badgePress: { cursor: 'pointer' },
+  ownWordLink: { marginTop: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, cursor: 'pointer' },
+  ownWordLinkHover: { backgroundColor: 'rgba(255,255,255,0.12)' },
+  ownWordText: { color: colors.white, fontFamily: fonts.bold, fontSize: 13, textDecorationLine: 'underline' },
   badge: { borderRadius: 14, paddingHorizontal: 14, paddingVertical: 3 },
   askBadge: { borderRadius: 14, paddingHorizontal: 14, minHeight: minTapSize, justifyContent: 'center', backgroundColor: colors.logoYellow },
   badgeText: { color: colors.text, fontFamily: fonts.extrabold, fontSize: 15 },
