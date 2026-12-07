@@ -340,6 +340,10 @@
       "editNote": "Everyone who got this alert will see the new words. They are not told again."
     },
     "sos": {
+      "stoppedTitle": "SOS texts to your number are off",
+      "stoppedBody": "Someone tapped 'This text is not for me' on an SOS text sent to your number. Since then your family can't add you as an SOS contact. If that was a mistake, turn SOS texts back on.",
+      "resume": "Turn SOS texts back on",
+      "resumed": "Done. Your family can add you as an SOS contact again.",
       "mark": "SOS",
       "entryTitle": "SOS",
       "entryHint": "Alert your people in an emergency",
@@ -490,6 +494,6 @@
     "sos_already_active": "Your SOS is already on.",
     "already_exists": "That is already on the list.",
     "last_photo": "A memory needs a photo or some words. Write something before removing the last photo.",
-    "sos_number_stopped": "The person with this number asked not to get SOS texts from AYWO. Choose someone else, or ask them to join AYWO and add them from your family."
+    "sos_number_stopped": "The person with this number asked not to get SOS texts from AYWO. Choose someone else. If it was a mistake, they can sign in to AYWO with this number, open SOS and turn SOS texts back on."
   }
 }
