@@ -87,3 +87,28 @@ Migration `0012_operations.sql` runs with the others (`pnpm migrate`). It adds t
 5. **Phone links.** Fill in `apps/app/public/.well-known/` (see GO-LIVE-PLACEHOLDERS.md) and check both files are served as JSON over https with no redirect.
 6. **Email.** Notification emails now go only to confirmed addresses. People confirm with a 6-digit code under Me > Notifications. SendGrid must be live for codes to arrive.
 7. **After deploy,** in the admin panel: App settings > App versions should match `app.json` (0.1.0 at launch). Raise the minimum only when an old version must stop.
+
+## 7. The aywo.in server (testing set-up, December 2026)
+
+AYWO first went live on a small shared Droplet, not the App Platform plan above: `165.232.130.106`, 1 vCPU and 1 GB, Ubuntu 22.04, San Francisco. The same server runs duncanloop and other sites, so nothing of theirs is touched.
+
+| Part | Where |
+|---|---|
+| Website | `/var/www/aywo.in/web`, served by nginx at `https://aywo.in` |
+| Server program | `/opt/aywo/repo`, pm2 app `aywo-api` on port 3200, reached at `https://aywo.in/api/` |
+| Database | Postgres 17, its own cluster `17/aywo` on port 5433 (the server's Postgres 14 is too old for AYWO) |
+| Files | SeaweedFS in `/opt/aywo/files`, pm2 app `aywo-files`, reached at `https://aywo.in/aywo/` |
+| Node 22 | `/opt/aywo/node` (the system Node 20 belongs to the other sites) |
+| Settings and secrets | `/opt/aywo/.env` on the server only |
+| nginx | `/etc/nginx/sites-available/aywo.in`, certificate from certbot |
+
+To put new code live: `bash scripts/deploy-live.sh`. It builds on the laptop and uploads; the server is too small to build on. The app builds use `EXPO_PUBLIC_API_URL=https://aywo.in/api`.
+
+Logs: `pm2 logs aywo-api`. Restart: `pm2 restart aywo-api`.
+
+Still to do before real families use it:
+
+- `NODE_ENV` is `staging`, so the sign-in code is shown in the app and anyone can sign in as any number. Set `NODE_ENV=production` and `SMS_PROVIDER=msg91` with its keys. Production also refuses a file store named `localhost`; the address here is `https://aywo.in`, so that check passes.
+- Backups are off (`BACKUP_KEY` is empty). Photos and the database live only on this one server.
+- No staff account yet: `cd /opt/aywo/repo/apps/api && sudo -u aywo /opt/aywo/node/bin/node --env-file=/opt/aywo/.env --import tsx src/create-admin.ts +91XXXXXXXXXX`.
+- The server has little memory to spare. Resize to 2 GB before more than a few people use it.
