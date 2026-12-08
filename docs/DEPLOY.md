@@ -109,6 +109,6 @@ Logs: `pm2 logs aywo-api`. Restart: `pm2 restart aywo-api`.
 Still to do before real families use it:
 
 - `NODE_ENV` is `staging`, so the sign-in code is shown in the app and anyone can sign in as any number. Set `NODE_ENV=production` and `SMS_PROVIDER=msg91` with its keys. Production also refuses a file store named `localhost`; the address here is `https://aywo.in`, so that check passes.
-- Backups are off (`BACKUP_KEY` is empty). Photos and the database live only on this one server.
+- Backups: the nightly encrypted database backup is on (bucket `aywo-backups` in the same file store, reachable only from the server itself; a practice restore was done on 8 December 2026). That copy sits on the same server, so it does not survive losing the server. Run `bash scripts/backup-pull.sh` on the laptop now and then: it copies the database and all photos to `AYWO-backups` in the user folder. The backup key has a copy on the laptop at `~/.ssh/aywo-backup-key.txt`.
 - No staff account yet: `cd /opt/aywo/repo/apps/api && sudo -u aywo /opt/aywo/node/bin/node --env-file=/opt/aywo/.env --import tsx src/create-admin.ts +91XXXXXXXXXX`.
 - The server has little memory to spare. Resize to 2 GB before more than a few people use it.
