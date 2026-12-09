@@ -1,10 +1,12 @@
-// Which close family a person has not added yet: the order a new tree is built in (mother, father, partner, child).
+// Which close family a person has not added yet: the order a new tree is built in (mother, father, brothers and sisters, partner, child).
 // Drives the first-time family guide and the "Add your family" card. Pure, so it is easy to test and reuse.
 import type { Relation } from '@/tree/useEdit';
 import type { TreeViewAnswer } from '@/tree/useTreeView';
 
-export type FamilyStep = 'mother' | 'father' | 'partner' | 'child';
-export const FAMILY_STEPS: FamilyStep[] = ['mother', 'father', 'partner', 'child'];
+export type FamilyStep = 'mother' | 'father' | 'sibling' | 'partner' | 'child';
+export const FAMILY_STEPS: FamilyStep[] = ['mother', 'father', 'sibling', 'partner', 'child'];
+/** People usually have more than one of these, so the guide asks "any more?" after each one added. */
+export const REPEAT_STEPS: FamilyStep[] = ['sibling', 'child'];
 
 /** The tree stops nudging once it has this many people: by then the family has found its own way in. */
 export const GUIDE_UNTIL_PEOPLE = 5;
@@ -30,6 +32,9 @@ export function familyGaps(tree: Tree, me: string): StepTarget[] {
   const hasFather = named.some((p) => p.gender === 'male');
   const hasPartner = tree.unions.some((u) => (u.partner1_id === me && !!u.partner2_id) || u.partner2_id === me);
   const hasChild = tree.links.some((l) => l.parent_id === me);
+  // A brother or sister: anyone else who is a child of one of my parents (a placeholder parent counts too).
+  const parentIds = new Set(parents.map((p) => p.id));
+  const hasSibling = tree.links.some((l) => l.child_id !== me && parentIds.has(l.parent_id));
   // Two parents already, both named: nothing left to fill even if their genders were not set.
   const parentsFull = named.length >= 2;
 
@@ -49,6 +54,7 @@ export function familyGaps(tree: Tree, me: string): StepTarget[] {
   return [
     mother,
     father,
+    { step: 'sibling', done: hasSibling, relation: 'sibling' },
     { step: 'partner', done: hasPartner, relation: 'spouse' },
     { step: 'child', done: hasChild, relation: 'child' },
   ];

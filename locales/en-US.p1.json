@@ -19,11 +19,12 @@
   },
   "guide": {
     "intro": "Let's add your close family",
-    "stepOf": "Step {{n}} of 4",
+    "stepOf": "Step {{n}} of {{total}}",
     "cardTitle": "Add your family",
-    "cardProgress": "{{done}} of 4 added",
+    "cardProgress": "{{done}} of {{total}} added",
     "mother": "Mother",
     "father": "Father",
+    "sibling": "Brother or sister",
     "partner": "Partner",
     "child": "Child",
     "steps": {
@@ -37,6 +38,14 @@
         "help": "Add your father's name. A year of birth is enough.",
         "add": "Add my father"
       },
+      "sibling": {
+        "title": "Do you have brothers or sisters?",
+        "help": "Add one brother or sister now. You can add the others right after.",
+        "add": "Add a brother or sister",
+        "moreTitle": "Any more brothers or sisters?",
+        "moreHelp": "Add the next one, or move on.",
+        "moreAdd": "Add another brother or sister"
+      },
       "partner": {
         "title": "Are you married?",
         "help": "Add your husband or wife.",
@@ -44,11 +53,15 @@
       },
       "child": {
         "title": "Do you have children?",
-        "help": "Add your first child. You can add more later.",
-        "add": "Add a child"
+        "help": "Add one child now. You can add the others right after.",
+        "add": "Add a child",
+        "moreTitle": "Any more children?",
+        "moreHelp": "Add the next one, or move on.",
+        "moreAdd": "Add another child"
       }
     },
     "skip": "Skip",
+    "noMore": "No, that's all",
     "later": "I'll do this later",
     "doneTitle": "Your family is growing",
     "doneBody_one": "{{count}} person in your tree. Share it so family can add more.",

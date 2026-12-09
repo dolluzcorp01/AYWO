@@ -23,7 +23,7 @@ export function FamilyGuideCard({ treeId, tree, me, full }: { treeId: string; tr
     <View style={[styles.card, full && styles.full]} accessibilityRole="summary">
       <View style={styles.head}>
         <Text accessibilityRole="header" style={styles.title}>{t('guide.cardTitle')}</Text>
-        <Text style={styles.progressText}>{t('guide.cardProgress', { done })}</Text>
+        <Text style={styles.progressText}>{t('guide.cardProgress', { done, total: FAMILY_STEPS.length })}</Text>
       </View>
       <View style={styles.bar} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: FAMILY_STEPS.length, now: done }}>
         <View style={[styles.barFill, { width: `${(done / FAMILY_STEPS.length) * 100}%` }]} />

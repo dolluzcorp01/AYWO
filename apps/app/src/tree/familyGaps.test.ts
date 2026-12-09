@@ -11,8 +11,8 @@ const tree = (nodes: Node[], links: [string, string][] = [], unions: [string, st
 const done = (t: ReturnType<typeof tree>) => Object.fromEntries(familyGaps(t, 'me').map((s) => [s.step, s.done]));
 
 describe('familyGaps', () => {
-  it('a new tree with only me misses all four', () => {
-    expect(done(tree([person('me')]))).toEqual({ mother: false, father: false, partner: false, child: false });
+  it('a new tree with only me misses all five', () => {
+    expect(done(tree([person('me')]))).toEqual({ mother: false, father: false, sibling: false, partner: false, child: false });
   });
 
   it('a named mother and father, a wife and a son: nothing missing', () => {
@@ -21,8 +21,19 @@ describe('familyGaps', () => {
       [['amma', 'me'], ['appa', 'me'], ['me', 'son']],
       [['me', 'wife']],
     );
-    expect(done(t)).toEqual({ mother: true, father: true, partner: true, child: true });
+    expect(done(t)).toEqual({ mother: true, father: true, sibling: false, partner: true, child: true });
     expect(showFamilyGuide(t, 'me')).toBe(false);
+  });
+
+  it('a brother or sister is anyone else under one of my parents, and opens the add form as a sibling', () => {
+    const t = tree([person('me'), person('amma', 'female'), person('bro', 'male')], [['amma', 'me'], ['amma', 'bro']]);
+    expect(done(t).sibling).toBe(true);
+    expect(done(tree([person('me'), person('amma', 'female')], [['amma', 'me']])).sibling).toBe(false);
+    const step = familyGaps(tree([person('me')]), 'me').find((s) => s.step === 'sibling')!;
+    expect(stepRoute('t1', 'me', step, 'guide')).toEqual({
+      pathname: '/person-details',
+      params: { treeId: 't1', anchor: 'me', relation: 'sibling', linkKind: 'birth', back: 'guide' },
+    });
   });
 
   it('a partner counts on either side of the union, but a union without a partner does not', () => {
@@ -51,7 +62,7 @@ describe('familyGaps', () => {
   });
 
   it('a new relative opens the add form beside me, by birth, with the gender and the way back', () => {
-    const [mother, , partner] = familyGaps(tree([person('me')]), 'me');
+    const [mother, , , partner] = familyGaps(tree([person('me')]), 'me');
     expect(stepRoute('t1', 'me', mother, 'guide')).toEqual({
       pathname: '/person-details',
       params: { treeId: 't1', anchor: 'me', relation: 'parent', linkKind: 'birth', gender: 'female', back: 'guide' },
